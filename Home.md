@@ -14,6 +14,29 @@ This ensures everyone can collaborate effectively and move faster during impleme
 *  Viewing and editing files
 *  Permissions and ownership (high-level)
 *  Become comfortable working in a CLI environment
+🐧 Essential Linux Commands for DevOps & Cloud Engineers
+
+These commands form the minimum Linux baseline expected from every contributor working on cloud, containers, CI/CD, and production systems.
+
+📂 Navigation & File System
+pwd                 # Show current directory
+ls                  # List files and directories
+ls -l               # Detailed listing
+ls -a               # Show hidden files
+cd /path            # Change directory
+cd ..               # Move one level up
+
+📁 File & Directory Management
+touch file.txt      # Create an empty file
+mkdir dir           # Create directory
+mkdir -p a/b/c      # Create nested directories
+cp file1 file2      # Copy file
+cp -r dir1 dir2     # Copy directory
+mv old new          # Move / rename file or directory
+rm file             # Delete file
+rm -r dir           # Delete directory
+rm -rf dir          # Force delete (use carefully)
+
 
 # 🌱 Git
 
