@@ -15,16 +15,6 @@ This ensures everyone can collaborate effectively and move faster during impleme
 *  Permissions and ownership (high-level)
 *  Become comfortable working in a CLI environment
 
-📂 Navigation & File System
-
-* pwd                         # Show current directory
-* ls                  # List files and directories
-* ls -l               # Detailed listing
-* ls -a               # Show hidden files
-* cd /path            # Change directory
-* cd ..               # Move one level up
-
-
 # 🌱 Git
 
 * Understand version control concepts:
