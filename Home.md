@@ -17,7 +17,7 @@ This ensures everyone can collaborate effectively and move faster during impleme
 
 📂 Navigation & File System
 
-* pwd                 # Show current directory
+* pwd                         # Show current directory
 * ls                  # List files and directories
 * ls -l               # Detailed listing
 * ls -a               # Show hidden files
