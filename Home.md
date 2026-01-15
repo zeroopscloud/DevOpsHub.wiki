@@ -17,12 +17,12 @@ This ensures everyone can collaborate effectively and move faster during impleme
 
 📂 Navigation & File System
 
-pwd                 # Show current directory
-ls                  # List files and directories
-ls -l               # Detailed listing
-ls -a               # Show hidden files
-cd /path            # Change directory
-cd ..               # Move one level up
+* pwd                 # Show current directory
+* ls                  # List files and directories
+* ls -l               # Detailed listing
+* ls -a               # Show hidden files
+* cd /path            # Change directory
+* cd ..               # Move one level up
 
 
 # 🌱 Git
