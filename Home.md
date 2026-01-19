@@ -42,8 +42,8 @@ This ensures everyone can collaborate effectively and move faster during impleme
 
 AWS Account Creds: 
 
-Sing in Using Root User : sms9356307015@gmail.com
-              Passoword : Dad@1432
+Sing in Using Root User: sms9960515873@gmail.com
+              Password: Dad@1432
 
 <html>
 <body>
