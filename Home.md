@@ -40,6 +40,11 @@ This ensures everyone can collaborate effectively and move faster during impleme
 * High-level view of compute, storage, IAM, and networking
 * No deep configuration required
 
+AWS Account Creds: 
+
+Sing in Using Root User : sms9356307015@gmail.com
+              Passoword : Dad@1432
+
 # ⏳ Timeline
 
 _**✔ All the above preparations must be completed before the next scrum meeting.**_ 
