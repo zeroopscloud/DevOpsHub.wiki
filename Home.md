@@ -69,7 +69,9 @@ Service | Purpose | Cost
 S3 | Static website hosting | $0
 EC2 (t2.micro) | Jenkins server | $0
 IAM | Access control | $0
-CloudWatch | Logs/metrics | $0
+CloudWatch | Logs/metrics | $0 
+<img width="477" height="221" alt="image" src="https://github.com/user-attachments/assets/09cc5e56-a279-4c34-bce9-2bb38880dfa3" />
+
 
 <hr><h2>5. S3 Static Website Setup</h2><h3>5.1 Bucket Creation</h3><ul><li><p>Created S3 bucket with a <strong>globally unique name</strong></p></li><li><p>Enabled <strong>Static Website Hosting</strong></p></li></ul><p>Settings:</p><ul><li><p>Index document: <code inline="">index.html</code></p></li><li><p>Error document: <code inline="">index.html</code></p></li></ul><h3>5.2 Why S3 Works for MVP</h3><ul><li><p>Multi‑AZ automatically</p></li><li><p>No server management</p></li><li><p>Scales instantly</p></li></ul><hr><h2>6. IAM Strategy (Very Important)</h2><h3>6.1 IAM Users (Humans)</h3><p>Created <strong>two IAM users</strong> for team collaboration:</p><ul><li><p><code inline="">dev-team-user1</code></p></li><li><p><code inline="">dev-team-user2</code></p></li></ul><p>Purpose:</p><ul><li><p>Human access</p></li><li><p>Optional CLI usage on personal machines</p></li></ul><p>Attached <strong>least‑privilege S3 policy</strong>:</p><pre><code class="language-json">{
   "Version": "2012-10-17",
