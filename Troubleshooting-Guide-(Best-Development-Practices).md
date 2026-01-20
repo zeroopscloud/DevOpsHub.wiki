@@ -100,55 +100,6 @@
 </body>
 </html>
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<title>DevOpsHub – Complete Git Guide</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<style>
-body {
-  font-family: Arial, sans-serif;
-  background: #0f172a;
-  color: #e5e7eb;
-  padding: 20px;
-  line-height: 1.7;
-}
-h1, h2, h3 {
-  color: #38bdf8;
-}
-.section {
-  background: #020617;
-  padding: 20px;
-  margin-bottom: 22px;
-  border-radius: 12px;
-}
-ul {
-  margin-left: 20px;
-}
-code {
-  background: #020617;
-  color: #22c55e;
-  padding: 4px 6px;
-  border-radius: 4px;
-  display: inline-block;
-  margin: 4px 0;
-}
-.flow {
-  background: #020617;
-  border-left: 4px solid #38bdf8;
-  padding: 14px;
-  margin: 10px 0;
-}
-.warn {
-  color: #f87171;
-  font-weight: bold;
-}
-.good {
-  color: #22c55e;
-  font-weight: bold;
-}
-</style>
 </head>
 
 <body>
