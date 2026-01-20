@@ -1,61 +1,101 @@
-• Pull latest changes before starting work
-git pull
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Git Troubleshooting – Local & Remote</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    h1, h2 {
+      color: #38bdf8;
+    }
+    .section {
+      background: #020617;
+      padding: 15px;
+      margin-bottom: 16px;
+      border-radius: 8px;
+    }
+    ul {
+      margin-left: 20px;
+    }
+    code {
+      background: #020617;
+      color: #22c55e;
+      padding: 4px 6px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-top: 4px;
+    }
+  </style>
+</head>
 
-• Check current branch
-git branch
+<body>
 
-• List all remote and local branches
-git branch -a
+<h1>Git Troubleshooting Notes</h1>
+<p>Local ↔ Remote sync guidelines for DevOps team</p>
 
-• Switch to main branch
-git checkout main
+<div class="section">
+  <h2>Remote → Local</h2>
+  <ul>
+    <li>Pull latest changes before starting work<br>
+      <code>git pull</code>
+    </li>
+    <li>Not seeing teammate changes<br>
+      <code>git fetch --all</code><br>
+      <code>git pull origin main</code>
+    </li>
+    <li>Check current branch<br>
+      <code>git branch</code>
+    </li>
+  </ul>
+</div>
 
-• Switch to dev branch
-git checkout dev
+<div class="section">
+  <h2>Local → Remote</h2>
+  <ul>
+    <li>Check modified files<br>
+      <code>git status</code>
+    </li>
+    <li>Stage and commit changes<br>
+      <code>git add .</code><br>
+      <code>git commit -m "clear message"</code>
+    </li>
+    <li>Push changes to branch<br>
+      <code>git push origin branch-name</code>
+    </li>
+  </ul>
+</div>
 
-• Fetch all latest updates from remote
-git fetch --all
+<div class="section">
+  <h2>Conflict & Safety</h2>
+  <ul>
+    <li>Save local changes safely<br>
+      <code>git stash</code>
+    </li>
+    <li>Re-apply stashed changes<br>
+      <code>git stash pop</code>
+    </li>
+    <li>Force sync (use carefully)<br>
+      <code>git reset --hard origin/main</code>
+    </li>
+  </ul>
+</div>
 
-• If remote has changes but local code is old
-git fetch --all
-git pull origin main
+<div class="section">
+  <h2>Team Rules</h2>
+  <ul>
+    <li>Never push directly to main</li>
+    <li>Always create feature branches</li>
+    <li>Pull → Work → Commit → Push → PR</li>
+    <li>Do not overwrite teammate work</li>
+  </ul>
+</div>
 
-• Check local file changes
-git status
-
-• Save local changes temporarily (safe)
-git stash
-
-• Apply saved local changes back
-git stash pop
-
-• Discard local changes and sync with remote (use carefully)
-git reset --hard origin/main
-
-• Add files for commit
-git add .
-
-• Commit local changes
-git commit -m "clear change message"
-
-• Push changes to remote branch
-git push origin branch-name
-
-• Create new feature branch
-git checkout -b feature/short-name
-
-• Check recent commit history
-git log --oneline -5
-
-• If teammate changes not visible
-Ask them to push
-git pull
-
-• If pushed to wrong branch
-Stop work
-Inform maintainer
-Do not force push
-
-• Daily team rule (DevOps-1 / DevOps-2)
-Pull → Work → Commit → Push → PR
-Never push directly to main
+</body>
+</html>
