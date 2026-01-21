@@ -145,6 +145,243 @@ aws sts get-caller-identity
 </body>
 </html>
 
+# DevOpsHub CI/CD Setup – Jenkins Pipeline (Day 1)
+
+This wiki documents **everything completed today**, including setup steps, issues faced, troubleshooting, and final results **up to Jenkins build success**. This serves as a reference for contributors and future improvements.
+
+---
+
+## 🎯 Objective
+
+Build a **real CI/CD pipeline** using open-source tools on **AWS Free Tier**, starting from GitHub source code and ending with a successful Jenkins build and deployment.
+
+---
+
+## 🏗️ Architecture Overview
+
+**Flow:**
+
+GitHub Repository (DevOpsHub)
+→ Jenkins (EC2 – AWS Free Tier)
+→ Docker Build
+→ AWS S3 (Static Website Deployment)
+
+**Key Principles:**
+
+* Jenkinsfile-driven pipeline (SCM-based)
+* No hardcoded AWS credentials (IAM Role used)
+* Docker used as build artifact
+* Free Tier safe setup
+
+---
+
+## 🧩 Tools & Technologies Used
+
+* AWS EC2 (Amazon Linux – Free Tier)
+* Jenkins (Pipeline job)
+* Docker
+* Git & GitHub
+* AWS S3 (Static Website Hosting)
+* AWS IAM (Role-based access)
+
+---
+
+## 📁 Repository Preparation
+
+The following files were added to the GitHub repository root:
+
+* `Dockerfile`
+* `Jenkinsfile`
+
+These files enable Jenkins to:
+
+* Build a Docker image
+* Execute pipeline stages defined in code
+
+---
+
+## 🚀 Jenkins Setup Steps
+
+### 1️⃣ Jenkins Installation
+
+* Jenkins installed on EC2 instance
+* Jenkins UI accessible via:
+
+  ```
+  http://<EC2-PUBLIC-IP>:8080
+  ```
+
+---
+
+### 2️⃣ Create Jenkins Pipeline Job
+
+* **Job Name:** `DevOpsHub-Pipeline`
+* **Job Type:** Pipeline
+* **Pipeline Definition:** Pipeline script from SCM
+* **SCM:** Git
+* **Repository URL:**
+
+  ```
+  https://github.com/zeroopscloud/DevOpsHub.git
+  ```
+* **Branch:** `*/main`
+* **Script Path:** `Jenkinsfile`
+
+---
+
+## 🛠️ Issues Faced & Troubleshooting
+
+### ❌ Issue 1: Git Not Found
+
+**Error:**
+
+```
+Cannot run program "git": No such file or directory
+```
+
+**Root Cause:**
+
+* Git was not installed on the Jenkins EC2 instance
+
+**Fix:**
+
+```bash
+sudo yum install git -y
+sudo systemctl restart jenkins
+```
+
+---
+
+### ❌ Issue 2: Jenkins Built-In Node Offline (Disk Space)
+
+**Error:**
+
+```
+Disk space is below threshold of 1.00 GiB on /tmp
+```
+
+**Root Cause:**
+
+* `/tmp` is mounted as tmpfs (RAM-based) and too small
+* Jenkins checks temp directory, not root disk
+
+**Permanent Fix (Best Practice):**
+Redirect Jenkins JVM temp directory
+
+```bash
+sudo mkdir -p /var/lib/jenkins/tmp
+sudo chown -R jenkins:jenkins /var/lib/jenkins/tmp
+sudo chmod 755 /var/lib/jenkins/tmp
+```
+
+Create systemd override:
+
+```bash
+sudo mkdir -p /etc/systemd/system/jenkins.service.d
+sudo nano /etc/systemd/system/jenkins.service.d/override.conf
+```
+
+Add:
+
+```
+[Service]
+Environment="JAVA_OPTS=-Djava.io.tmpdir=/var/lib/jenkins/tmp"
+```
+
+Reload & restart:
+
+```bash
+sudo systemctl daemon-reexec
+sudo systemctl daemon-reload
+sudo systemctl restart jenkins
+```
+
+**Result:**
+
+* Jenkins node came online successfully
+
+---
+
+### ❌ Issue 3: S3 Access Denied During Deployment
+
+**Error:**
+
+```
+AccessDenied: not authorized to perform s3:PutObject
+```
+
+**Root Cause:**
+
+* EC2 IAM Role did not have write permissions to S3
+
+**Fix (Temporary for learning):**
+
+* Attached `AmazonS3FullAccess` policy to EC2 IAM Role
+
+*(Least-privilege policy will be added later)*
+
+---
+
+## 🐳 Docker Build Result
+
+* Docker image built successfully by Jenkins
+* Image name:
+
+  ```
+  devopshub-site
+  ```
+
+**Note:**
+
+* No container is expected to be running
+* Docker is used only as a build artifact
+
+---
+
+## 🌐 S3 Deployment Result
+
+* Jenkins successfully synced project files to S3 bucket
+* S3 bucket configured for static website hosting
+* Website accessible via S3 website endpoint
+
+---
+
+## ✅ Final Results (End of Day Status)
+
+* ✅ Jenkins pipeline runs successfully
+* ✅ GitHub → Jenkins integration working
+* ✅ Docker image built via Jenkins
+* ✅ Secure AWS IAM Role-based authentication
+* ✅ Static website deployed to S3
+* ✅ AWS Free Tier safe
+
+**Pipeline Status:** ✅ SUCCESS
+
+---
+
+## 📌 Key Learnings
+
+* Jenkins does not bundle Git (OS dependency)
+* Jenkins checks temp disk, not root disk
+* `/tmp` on cloud VMs is often limited
+* IAM Role permissions must explicitly allow deployment actions
+* Docker does not need to run containers for static deployments
+
+---
+
+## 🔜 Next Planned Enhancements
+
+* GitHub Webhook (auto-trigger pipeline on push)
+* Least-privilege IAM policy
+* Infrastructure as Code (Terraform)
+* Container runtime deployment (EC2 / ECR)
+* Documentation & architecture diagrams
+
+---
+
+🧠 **This setup reflects real-world DevOps practices, not tutorial-based automation.**
+
+
 # ⏳ Timeline
 
 _**✔ All the above preparations must be completed before the next scrum meeting.**_  
